@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
-import { headers } from "next/headers";
 import "./globals.css";
 
 const display = Cormorant_Garamond({
@@ -16,28 +15,23 @@ const sans = Manrope({
   weight: ["400", "500", "600"],
 });
 
-export async function generateMetadata(): Promise<Metadata> {
-  const requestHeaders = await headers();
-  const host = requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? "localhost:3001";
-  const protocol = requestHeaders.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
-  const base = `${protocol}://${host}`;
-  const title = "ALORA — Scent Chapters";
-  const description = "Нишевый парфюмерный discovery box: три аромата, три состояния, одна ваша история.";
+const publicBase = "https://hellysaint.github.io/alora-scent-chapters";
+const title = "ALORA — Scent Chapters";
+const description = "Нишевый парфюмерный discovery box: три аромата, три состояния, одна ваша история.";
 
-  return {
-    metadataBase: new URL(base),
+export const metadata: Metadata = {
+  metadataBase: new URL(publicBase),
+  title,
+  description,
+  icons: { icon: `${publicBase}/favicon.svg`, shortcut: `${publicBase}/favicon.svg` },
+  openGraph: {
     title,
     description,
-    icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
-    openGraph: {
-      title,
-      description,
-      type: "website",
-      images: [{ url: `${base}/og.png`, width: 1792, height: 936, alt: "ALORA — Scent Chapters" }],
-    },
-    twitter: { card: "summary_large_image", title, description, images: [`${base}/og.png`] },
-  };
-}
+    type: "website",
+    images: [{ url: `${publicBase}/og.png`, width: 1792, height: 936, alt: title }],
+  },
+  twitter: { card: "summary_large_image", title, description, images: [`${publicBase}/og.png`] },
+};
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

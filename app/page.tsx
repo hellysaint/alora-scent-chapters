@@ -25,6 +25,9 @@ const scents = [
   },
 ];
 
+const assetPath = (name: string) =>
+  `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/${name}`;
+
 export default function Home() {
   return (
     <main>
@@ -41,7 +44,7 @@ export default function Home() {
       </header>
 
       <section className="hero" id="top">
-        <img className="hero-image" src="/alora-hero.png" alt="Открытый парфюмерный бокс ALORA с тремя флаконами" />
+        <img className="hero-image" src={assetPath("alora-hero.png")} alt="Открытый парфюмерный бокс ALORA с тремя флаконами" />
         <div className="hero-shade" />
         <div className="hero-copy">
           <p className="eyebrow">Parfum · Discovery box · Kyiv</p>
@@ -107,7 +110,7 @@ export default function Home() {
 
       <section className="ritual">
         <div className="ritual-image-wrap">
-          <img src="/alora-ritual.png" alt="Ритуал выбора миниатюрного аромата ALORA утром" />
+          <img src={assetPath("alora-ritual.png")} alt="Ритуал выбора миниатюрного аромата ALORA утром" />
           <span className="photo-caption">ALORA / morning ritual / 09:17</span>
         </div>
         <div className="ritual-copy">
@@ -133,7 +136,7 @@ export default function Home() {
           </dl>
         </div>
         <div className="box-image-wrap">
-          <img src="/alora-box.png" alt="Конструкция подарочной упаковки ALORA с тремя ароматами" />
+          <img src={assetPath("alora-box.png")} alt="Конструкция подарочной упаковки ALORA с тремя ароматами" />
           <div className="box-badge"><span>A</span><small>SCENT<br />CHAPTERS</small></div>
         </div>
       </section>
